@@ -18,6 +18,16 @@ else
     set cmd 'zoxide init fish'
 end
 
+# zoxide v0.9.8 copies fish's cd function from
+# $__fish_data_dir/functions/cd.fish, but newer fish builds may only embed
+# that file in the binary.
+if not functions --query __zoxide_cd_internal
+    and status list-files functions/cd.fish &>/dev/null
+    status get-file functions/cd.fish |
+        string replace --regex -- '^function cd\s' 'function __zoxide_cd_internal ' |
+        source
+end
+
 # Initialize zoxide with generated shell integration
 eval $cmd | source
 
