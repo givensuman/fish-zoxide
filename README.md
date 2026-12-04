@@ -1,27 +1,29 @@
-<div align="center">
-  <img alt="fish-zoxide" src="./assets/logo.png" height="200" />
-</div>
+![fish-zoxide logo](./assets/logo.png)
 
 # fish-zoxide
 
-A port of [ohmyzsh/zoxide](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/zoxide) for the Fish shell.
-
-### Installation
+## Installation
 
 Install with [fisher](https://github.com/jorgebucaran/fisher):
 
-```shell
+```fish
 fisher install givensuman/fish-zoxide
 ```
 
-### Usage
+## Usage
 
-Replaces `cd` with `zoxide`, and sets up necessary initialization. To run the normal `cd` command, use `rcd`.
+In interactive shells, `cd` is replaced with `zoxide`, which is initialized for you. Use `rcd` to change directory without it.
 
-### Requirements
+If you uninstall the plugin, restart your shell to get Fish's own `cd` back.
+
+## Requirements
 
 Just requires [zoxide](https://github.com/ajeetdsouza/zoxide)!
 
-### License
+## Acknowledgement
+
+This was a port of the [Oh My Zsh zoxide plugin](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/zoxide).
+
+## License
 
 [MIT](./LICENSE)

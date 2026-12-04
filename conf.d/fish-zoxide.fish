@@ -1,21 +1,20 @@
+function _fish_zoxide_uninstall --on-event fish-zoxide_uninstall
+    # Restart the shell afterwards to get fish's own cd function back
+    functions --erase rcd cd cdi __zoxide_cd_internal
+end
+
+# Only change the behavior of interactive shells
+status is-interactive; or return
+test "$TERM" = dumb; and return
+
 if not command -q zoxide
-    echo "zoxide is not installed but you're"
-    echo "sourcing the fish plugin for it"
-    return 1
+    echo "fish-zoxide: zoxide is not installed" >&2
+    return
 end
 
-if test "$TERM" = dumb
-    echo "you are sourcing the fish plugin for zoxide"
-    echo "in a dumb terminal, which won't support it"
-    return 1
-end
-
-set -l cmd
-if command -q cd
-    set cmd "zoxide init --cmd cd fish"
-    alias rcd (command -v cd)
-else
-    set cmd 'zoxide init fish'
+# The builtin changes the shell's directory; an external `cd` program cannot
+function rcd --description "cd without zoxide"
+    builtin cd $argv
 end
 
 # zoxide v0.9.8 copies fish's cd function from
@@ -29,15 +28,4 @@ if not functions --query __zoxide_cd_internal
 end
 
 # Initialize zoxide with generated shell integration
-eval $cmd | source
-
-function _fish_zoxide_install --on-event fish-zoxide_install
-end
-
-function _fish_zoxide_uninstall --on-event fish-zoxide_uninstall
-end
-
-function _fish_zoxide_update --on-event fish-zoxide_update
-    _fish_zoxide_uninstall
-    _fish_zoxide_install
-end
+zoxide init --cmd cd fish | source
