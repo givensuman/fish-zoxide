@@ -1,0 +1,25 @@
+when:
+  - event: [push, pull_request]
+    branch: main
+
+engine: microvm
+image: nixos
+
+dependencies:
+  - fish
+  - curl
+
+environment:
+  # fishtape 3.0.1
+  FISHTAPE: https://raw.githubusercontent.com/jorgebucaran/fishtape/21ccd8c0742b2549093fe5918b0bd565dd43a9ba/functions/fishtape.fish
+
+steps:
+  - name: Check syntax
+    command: |
+      set -euo pipefail
+      find . -name "*.fish" -type f -print0 | xargs -0 -n1 fish -n
+  - name: Run tests
+    command: |
+      set -euo pipefail
+      curl -fsSL "$FISHTAPE" -o /tmp/fishtape.fish
+      fish -c "source /tmp/fishtape.fish; fishtape tests/*.test.fish"

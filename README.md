@@ -2,6 +2,8 @@
 
 # fish-zoxide
 
+Developed on [Tangled](https://tangled.org/given.tngl.sh/fish-zoxide). The [GitHub repository](https://github.com/givensuman/fish-zoxide) is a mirror.
+
 ## Installation
 
 Install with [fisher](https://github.com/jorgebucaran/fisher):
